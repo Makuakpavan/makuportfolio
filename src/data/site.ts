@@ -18,7 +18,7 @@ export type Project = {
 export const profile = {
   name: 'Maku Akpavan',
   fullName: 'Maku Paul Akpavan',
-  eyebrow: 'Full-stack developer, Jos, Nigeria',
+  eyebrow: 'Full-stack developer, open to worldwide Opportunities !!!',
   headline:
     'I build software that moves people, parcels, and money across the world.',
   sub: 'Six of my last eight projects were logistics, mobility or payments products. I build full-stack products with React and TypeScript interfaces, Node or Django APIs, and Naira handled properly.',
