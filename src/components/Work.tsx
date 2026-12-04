@@ -1,14 +1,26 @@
-import { useRef, type PointerEvent } from 'react'
+import { useEffect, useRef, type PointerEvent } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { alsoBuilt, projects, type Project } from '../data/site'
-import { useElementFill, useInView, useReducedMotion } from '../hooks'
+import { useInView, useReducedMotion } from '../hooks'
 import { BandHead, Shell } from './Shell'
 
-function Entry({ project, calm }: { project: Project; calm: boolean }) {
+gsap.registerPlugin(ScrollTrigger)
+
+function Entry({
+  project,
+  calm,
+  index,
+  onFocus,
+}: {
+  project: Project
+  calm: boolean
+  index: number
+  onFocus: () => void
+}) {
   const [ref, seen] = useInView<HTMLElement>()
   const lit = calm || seen
 
-  // Feeds the cursor spotlight. Written straight to the DOM node rather than
-  // through state so pointer movement never triggers a React render.
   function trackPointer(e: PointerEvent<HTMLElement>) {
     if (calm) return
     const el = e.currentTarget
@@ -20,32 +32,30 @@ function Entry({ project, calm }: { project: Project; calm: boolean }) {
   return (
     <article
       ref={ref}
+      role="listitem"
       onPointerMove={trackPointer}
-      className={`group relative -ml-[clamp(18px,2.2vw,28px)] border-t border-edge px-[clamp(18px,2.2vw,28px)] py-[clamp(24px,3vw,34px)] transition-all duration-700 ease-out first:border-t-0 ${
+      onFocusCapture={onFocus}
+      className={`project-card group relative transition-all duration-700 ease-out ${
         lit ? 'translate-y-0 opacity-100' : 'translate-y-[18px] opacity-0'
       }`}
+      aria-label={`Project ${index + 1} of ${projects.length}: ${project.title}`}
     >
-      {/* station dot on the rail */}
       <span
         aria-hidden
-        className={`absolute top-[calc(clamp(24px,3vw,34px)+9px)] left-[calc(clamp(18px,2.2vw,28px)-clamp(28px,3.6vw,46px))] size-[14px] rounded-full border-2 bg-void transition-all duration-500 ${
-          lit
-            ? 'border-beam shadow-[0_0_16px_rgb(59_107_255_/_0.6)]'
-            : 'border-edgehi'
-        }`}
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 bg-[radial-gradient(340px_circle_at_var(--mx,50%)_var(--my,50%),rgb(59_107_255_/_0.13),transparent_70%)] group-hover:opacity-100"
       />
 
-      {/* cursor spotlight */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-[radial-gradient(340px_circle_at_var(--mx,50%)_var(--my,50%),rgb(59_107_255_/_0.13),transparent_70%)]"
-      />
+      <div className="relative flex items-center justify-between gap-4 border-b border-edge pb-4">
+        <p className="m-0 font-mono text-[12.5px] text-beamlite">
+          {project.kind}
+        </p>
+        <span className="font-mono text-[11px] text-dim" aria-hidden>
+          {String(index + 1).padStart(2, '0')} /{' '}
+          {String(projects.length).padStart(2, '0')}
+        </span>
+      </div>
 
-      <p className="m-0 mb-2 font-mono text-[12.5px] text-beamlite">
-        {project.kind}
-      </p>
-
-      <h3 className="m-0 font-display text-[clamp(24px,2.9vw,35px)] leading-[1.1] font-extrabold tracking-[-0.028em]">
+      <h3 className="relative m-0 mt-6 font-display text-[clamp(26px,3vw,38px)] leading-[1.1] font-extrabold tracking-[-0.028em]">
         {project.href ? (
           <a
             href={project.href}
@@ -60,12 +70,12 @@ function Entry({ project, calm }: { project: Project; calm: boolean }) {
         )}
       </h3>
 
-      <p className="mt-3.5 max-w-[64ch] text-inksoft">{project.body}</p>
-      <p className="mt-3 max-w-[64ch] text-[15.5px] text-muted">
+      <p className="relative mt-4 max-w-[64ch] text-inksoft">{project.body}</p>
+      <p className="relative mt-3 max-w-[64ch] text-[15.5px] text-muted">
         {project.build}
       </p>
 
-      <div className="mt-[18px] flex flex-wrap items-center gap-x-3.5 gap-y-3 font-mono text-[12.5px]">
+      <div className="relative mt-auto flex flex-wrap items-center gap-x-3.5 gap-y-3 pt-6 font-mono text-[12.5px]">
         {project.href ? (
           <a
             href={project.href}
@@ -76,7 +86,7 @@ function Entry({ project, calm }: { project: Project; calm: boolean }) {
             Preview
           </a>
         ) : (
-          <span className="inline-flex items-center gap-2 rounded-[2px] border border-edgehi px-[14px] py-1.5 text-dim opacity-70">
+          <span className="inline-flex items-center gap-2 rounded-[2px] border border-edgehi px-[13px] py-1.5 text-dim opacity-70">
             Preview soon
           </span>
         )}
@@ -107,8 +117,72 @@ function Entry({ project, calm }: { project: Project; calm: boolean }) {
 
 export function Work() {
   const calm = useReducedMotion()
-  const railRef = useRef<HTMLDivElement>(null)
-  const fill = useElementFill(railRef)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const progressRef = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    if (calm || !stageRef.current || !trackRef.current || !progressRef.current) {
+      return
+    }
+
+    const stage = stageRef.current
+    const track = trackRef.current
+    const progress = progressRef.current
+    const media = gsap.matchMedia()
+
+    media.add(
+      '(min-width: 1100px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)',
+      () => {
+        const distance = () => Math.max(0, track.scrollWidth - stage.clientWidth)
+        const tween = gsap.to(track, {
+          x: () => -distance(),
+          ease: 'none',
+          onUpdate: (animation) =>
+            gsap.set(progress, { scaleX: animation.progress() }),
+          scrollTrigger: {
+            id: 'work-horizontal',
+            trigger: stage,
+            pin: stage,
+            start: 'top top+=72px',
+            end: () => `+=${distance()}`,
+            scrub: 1,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
+          },
+        })
+
+        return () => {
+          tween.scrollTrigger?.kill()
+          tween.kill()
+        }
+      },
+    )
+
+    return () => media.revert()
+  }, [calm])
+
+  function revealFocusedProject(index: number) {
+    const trigger = ScrollTrigger.getById('work-horizontal')
+    const stage = stageRef.current
+    const track = trackRef.current
+    const card = track?.children[index] as HTMLElement | undefined
+
+    if (!trigger || !stage || !track || !card) return
+
+    const stageBounds = stage.getBoundingClientRect()
+    const cardBounds = card.getBoundingClientRect()
+    if (cardBounds.left >= stageBounds.left && cardBounds.right <= stageBounds.right) {
+      return
+    }
+
+    const distance = Math.max(1, track.scrollWidth - stage.clientWidth)
+    const progress = Math.min(1, card.offsetLeft / distance)
+    window.scrollTo({
+      top: trigger.start + progress * (trigger.end - trigger.start),
+      behavior: 'auto',
+    })
+  }
 
   return (
     <section
@@ -121,22 +195,26 @@ export function Work() {
           note="Shipped products and products in progress. Each one is real code I wrote, not a tutorial follow-along."
         />
 
-        <div ref={railRef} className="relative pl-[clamp(28px,3.6vw,46px)]">
-          {/* dim track */}
-          <span
-            aria-hidden
-            className="absolute top-[9px] bottom-[9px] left-1.5 w-0.5 bg-[rgb(125_190_220_/_0.16)]"
-          />
-          {/* bright fill, driven by scroll position */}
-          <span
-            aria-hidden
-            className="absolute top-[9px] bottom-[9px] left-1.5 w-0.5 origin-top bg-linear-to-b from-beam to-beamlite shadow-[0_0_14px_rgb(59_107_255_/_0.6)]"
-            style={{ transform: `scaleY(${calm ? 1 : fill})` }}
-          />
-
-          {projects.map((project) => (
-            <Entry key={project.id} project={project} calm={calm} />
-          ))}
+        <div ref={stageRef} className="work-stage">
+          <div
+            ref={trackRef}
+            className="work-track"
+            role="list"
+            aria-label="Selected projects"
+          >
+            {projects.map((project, index) => (
+              <Entry
+                key={project.id}
+                project={project}
+                calm={calm}
+                index={index}
+                onFocus={() => revealFocusedProject(index)}
+              />
+            ))}
+          </div>
+          <div className="work-scrollbar" aria-hidden="true">
+            <span ref={progressRef} />
+          </div>
         </div>
 
         <div className="mt-[clamp(36px,4vw,54px)] rounded-[3px] border border-edge bg-panel p-[clamp(22px,3vw,34px)] backdrop-blur-[6px]">

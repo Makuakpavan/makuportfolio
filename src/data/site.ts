@@ -18,18 +18,26 @@ export type Project = {
 export const profile = {
   name: 'Maku Akpavan',
   fullName: 'Maku Paul Akpavan',
-  eyebrow: 'Fullstack developer, Jos, Nigeria',
+  eyebrow: 'Full-stack developer, Jos, Nigeria',
   headline:
-    'I build software that moves people, parcels and money across African cities.',
-  sub: 'Six of my last eight projects were logistics, mobility or payments products. React and TypeScript on the front, Node or Django on the back, and Naira handled properly.',
+    'I build software that moves people, parcels, and money across the world.',
+  sub: 'Six of my last eight projects were logistics, mobility or payments products. I build full-stack products with React and TypeScript interfaces, Node or Django APIs, and Naira handled properly.',
   email: 'makuakpavan021@gmail.com',
 }
 
 export const stops: Stop[] = [
   { name: 'Jos, Plateau State', note: 'Home base, West Africa Time' },
-  { name: 'nHub Nigeria', note: 'Full-Stack Dev intern from April 2026 to October 2026' },
+  { name: 'nHub Nigeria', note: 'Full-stack developer intern, April–October 2026' },
   { name: 'University of Jos', note: 'B.Sc. Computer Science, 2027' },
   { name: 'Open to remote', note: 'Available now, any timezone', current: true },
+]
+
+export const experience = [
+  {
+    role: 'Full-stack developer intern',
+    organization: 'nHub Nigeria',
+    period: 'April 2026 – October 2026',
+  },
 ]
 
 export const projects: Project[] = [
@@ -175,7 +183,7 @@ export const alsoBuilt = [
 
 export const stackGroups = [
   {
-    title: 'Frontend',
+    title: 'Web interfaces',
     note: 'Where I spend most of my time.',
     items: [
       'React and TypeScript',
@@ -215,14 +223,13 @@ export const stackGroups = [
 ]
 
 export const aboutParagraphs = [
-  "I'm Maku, a frontend developer in Jos, Plateau State. I'm in my final years of a Computer Science degree at the University of Jos and working as a frontend developer intern at nHub Nigeria.",
+  "I'm Maku, a full-stack developer in Jos, Plateau State. I'm in my final years of a Computer Science degree at the University of Jos.",
   'Most of what I build is for African teams, and that shapes the work more than it sounds like it should. Currency has to be stored in kobo and formatted in Naira. Deliveries happen at addresses that are not in any database. Connections drop halfway through an upload. Those constraints are why I keep ending up in logistics, mobility and fintech, and why I care about the parts of a product that only show up under real conditions.',
   'I also sell React templates, because building something once and shipping it to strangers teaches you things that a private repo never will: what documentation people actually need, and where they get stuck.',
-  "Right now I'm looking for remote frontend work, contract or full time. If you're building for a market that the standard tooling wasn't designed for, that's the work I want.",
+  "Right now I'm looking for remote full-stack work, contract or full time. If you're building for a market that the standard tooling wasn't designed for, that's the work I want.",
 ]
 
 export const facts = [
-  { label: 'Currently', value: 'Frontend developer intern, nHub Nigeria' },
   {
     label: 'Studying',
     value: 'B.Sc. Computer Science, University of Jos, expected 2027',
@@ -230,7 +237,7 @@ export const facts = [
   { label: 'Based in', value: 'Jos, Plateau State, Nigeria (WAT, UTC+1)' },
   {
     label: 'Available for',
-    value: 'Remote contract and full-time frontend roles',
+    value: 'Remote contract and full-time full-stack roles',
   },
   { label: 'Focus areas', value: 'Logistics, mobility, fintech, e-commerce' },
 ]

@@ -65,11 +65,11 @@ export function Hero() {
           {words.map((word, i) => (
             <span key={`${word}-${i}`}>
               <span
-                className={
-                  calm
-                    ? undefined
-                    : 'inline-block translate-y-[0.42em] animate-lift opacity-0 blur-[6px]'
-                }
+                className={`inline-block ${
+                  word === 'money' ? 'hero-gradient' : ''
+                } ${
+                  calm ? '' : 'translate-y-[0.42em] animate-lift opacity-0'
+                }`}
                 style={
                   calm ? undefined : { animationDelay: `${0.28 + i * 0.045}s` }
                 }

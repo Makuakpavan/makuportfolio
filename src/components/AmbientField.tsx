@@ -1,15 +1,39 @@
+import { useEffect, useRef } from 'react'
 import { useReducedMotion, useScrollProgress } from '../hooks'
 
 /**
- * Everything behind the content: the blueprint grid and two slow light
- * blooms. Fixed, non-interactive, hidden from screen readers.
+ * The fixed, atmospheric background behind the page content.
  */
 export function AmbientField() {
   const calm = useReducedMotion()
+  const pointerBloomRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const bloom = pointerBloomRef.current
+    if (calm || !bloom || !window.matchMedia('(pointer: fine)').matches) return
+
+    let frame = 0
+    const trackPointer = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return
+
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        bloom.style.setProperty('--pointer-x', `${event.clientX}px`)
+        bloom.style.setProperty('--pointer-y', `${event.clientY}px`)
+      })
+    }
+
+    window.addEventListener('pointermove', trackPointer, { passive: true })
+    return () => {
+      window.removeEventListener('pointermove', trackPointer)
+      cancelAnimationFrame(frame)
+    }
+  }, [calm])
 
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
       <div className="field-grid" />
+      <div ref={pointerBloomRef} className="pointer-bloom" />
       <div
         className={`absolute -top-[22vw] -left-[12vw] h-[56vw] w-[56vw] rounded-full opacity-50 blur-[120px] ${
           calm ? '' : 'animate-drift-a'

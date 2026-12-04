@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useInView, useReducedMotion } from '../hooks'
 
 /** Centred content column used by every section. */
 export function Shell({
@@ -33,6 +34,31 @@ export function BandHead({
       {note && (
         <p className="m-0 max-w-[40ch] text-[15.5px] text-muted">{note}</p>
       )}
+    </div>
+  )
+}
+
+export function Reveal({
+  children,
+  className = '',
+  delay = 0,
+}: {
+  children: ReactNode
+  className?: string
+  delay?: number
+}) {
+  const [ref, seen] = useInView<HTMLDivElement>()
+  const calm = useReducedMotion()
+
+  return (
+    <div
+      ref={ref}
+      className={`transition-[opacity,transform] duration-700 ease-out ${
+        calm || seen ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
+      } ${className}`}
+      style={delay > 0 ? { transitionDelay: `${delay}ms` } : undefined}
+    >
+      {children}
     </div>
   )
 }
