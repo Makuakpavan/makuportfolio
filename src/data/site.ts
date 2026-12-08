@@ -25,20 +25,67 @@ export const profile = {
   email: 'makuakpavan021@gmail.com',
 }
 
+// export const stops: Stop[] = [
+//   { name: 'Jos, Plateau State', note: 'Home base, West Africa Time' },
+//   { name: 'nHub Nigeria', note: 'Full-stack developer intern, April–October 2026' },
+//   { name: 'University of Jos', note: 'B.Sc. Computer Science, 2027' },
+//   { name: 'Open to remote', note: 'Available now, any timezone', current: true },
+// ]
+
+// export const stops: Stop[] = [
+//   { name: 'Jos, Plateau State', note: 'Home base, West Africa Time' },
+//   { name: 'nHub Nigeria', note: 'Full-stack developer intern, April–October 2026' },
+//   { name: 'University of Jos', note: 'B.Sc. Computer Science, 2027' },
+//   { name: 'Open to remote', note: 'Available now, any timezone', current: true },
+// ]
+
+
 export const stops: Stop[] = [
-  { name: 'Jos, Plateau State', note: 'Home base, West Africa Time' },
-  { name: 'nHub Nigeria', note: 'Full-stack developer intern, April–October 2026' },
-  { name: 'University of Jos', note: 'B.Sc. Computer Science, 2027' },
+  { name: 'Milton-Parc, Montreal, QC H2X, Canada.', note: 'Home base, Eastern Timezone' },
+  { name: 'McGill University', note: 'B.Sc. Computer Science, 2021' },
+  { name: 'Seidat Oy', note: 'Senior Web Developer, 2021–2022' },
+  { name: 'Scalyx', note: 'Full-Stack & AI Developer, 2022–Present' },
   { name: 'Open to remote', note: 'Available now, any timezone', current: true },
-]
+];
+
+
+// export const experience = [
+//   {
+//     role: 'Full-stack developer intern',
+//     organization: 'nHub Nigeria',
+//     period: 'April 2026 – October 2026',
+//   },
+// ]
+
 
 export const experience = [
   {
-    role: 'Full-stack developer intern',
-    organization: 'nHub Nigeria',
-    period: 'April 2026 – October 2026',
+    role: 'Full-Stack & AI Developer',
+    organization: 'Scalyx',
+    period: '2022 – Present',
+    // highlights: [
+    //   'Lead full-stack development and delivery of modern web applications, including luxury e-commerce platforms such as Sophia Fiori.',
+    //   'Build responsive storefronts using Next.js and modern frontend technologies.',
+    //   'Develop Python-powered backend services and application functionality.',
+    //   'Design and implement administrative dashboards, content management systems (CMS), and internal operational tools.',
+    //   'Design, develop, and integrate production-grade Large Language Model (LLM) features and Retrieval-Augmented Generation (RAG) systems.',
+    //   'Develop AI-driven automation solutions to improve operational workflows and reduce repetitive manual processes.',
+    //   'Integrate frontend applications with backend services and external APIs while applying software engineering best practices.',
+    // ],
   },
-]
+  {
+    role: 'Senior Web Developer',
+    organization: 'Seidat Oy',
+    period: '2021 – 2022',
+    // highlights: [
+    //   'Delivered scalable application features within an Nx monorepo development environment.',
+    //   'Developed and maintained web application functionality using Meteor.js, React, and TypeScript.',
+    //   'Built frontend features with an emphasis on maintainability, reusable components, and application performance.',
+    //   'Integrated third-party services, including Pipedrive, to extend application capabilities and support business workflows.',
+    //   'Participated in code reviews, contributed to application architecture, and helped maintain code quality and resolve technical issues.',
+    // ],
+  },
+];
 
 export const projects: Project[] = [
   {
@@ -222,25 +269,60 @@ export const stackGroups = [
   },
 ]
 
+// export const aboutParagraphs = [
+//   "I'm Maku Akpavan, a full-stack developer in Jos, Plateau State. I'm in my final years of a Computer Science degree at the University of Jos.",
+//   'Most of what I build is for African teams, and that shapes the work more than it sounds like it should. Currency has to be stored in kobo and formatted in Naira. Deliveries happen at addresses that are not in any database. Connections drop halfway through an upload. Those constraints are why I keep ending up in logistics, mobility and fintech, and why I care about the parts of a product that only show up under real conditions.',
+//   'I also sell React templates, because building something once and shipping it to strangers teaches you things that a private repo never will: what documentation people actually need, and where they get stuck.',
+//   "Right now I'm looking for remote full-stack work, contract or full time. If you're building for a market that the standard tooling wasn't designed for, that's the work I want.",
+// ]
+
+// export const facts = [
+//   {
+//     label: 'Studying',
+//     value: 'B.Sc. Computer Science, University of Jos, expected 2021',
+//   },
+//   // { label: 'Based in', value: 'Jos, Plateau State, Nigeria (WAT, UTC+1)' },
+//   { label: 'Based in', value: 'Milton-Parc, Montreal, QC, Canada (EST, UTC-5)' }
+//   {
+//     label: 'Available for',
+//     value: 'Remote contract and full-time full-stack roles',
+//   },
+//   { label: 'Focus areas', value: 'Logistics, mobility, fintech, e-commerce' },
+// ]
+
 export const aboutParagraphs = [
-  "I'm Maku, a full-stack developer in Jos, Plateau State. I'm in my final years of a Computer Science degree at the University of Jos.",
-  'Most of what I build is for African teams, and that shapes the work more than it sounds like it should. Currency has to be stored in kobo and formatted in Naira. Deliveries happen at addresses that are not in any database. Connections drop halfway through an upload. Those constraints are why I keep ending up in logistics, mobility and fintech, and why I care about the parts of a product that only show up under real conditions.',
-  'I also sell React templates, because building something once and shipping it to strangers teaches you things that a private repo never will: what documentation people actually need, and where they get stuck.',
-  "Right now I'm looking for remote full-stack work, contract or full time. If you're building for a market that the standard tooling wasn't designed for, that's the work I want.",
-]
+  "I'm Maku Akpavan, a Full-Stack & AI Developer based in Milton-Parc, Montreal, QC. With a B.Sc. in Computer Science from McGill University (2021) and engineering experience at Seidat Oy and Scalyx, I specialize in building scalable web applications and production-grade AI systems.",
+  'My work spans luxury e-commerce storefronts with Next.js and Python, internal CMS and operational tooling, and integrating Large Language Models (LLMs) and RAG pipelines to automate complex business workflows.',
+  'Alongside full-stack product delivery, I focus on AI training, LLM evaluation, data annotation, and AI response assessment—applying software engineering rigor to how models are tested, refined, and deployed in real-world environments.',
+  "Right now I'm open to remote, freelance, contract, and full-time opportunities across software engineering, AI evaluation, and technology research.",
+];
 
 export const facts = [
   {
-    label: 'Studying',
-    value: 'B.Sc. Computer Science, University of Jos, expected 2027',
+    label: 'Education',
+    value: 'B.Sc. Computer Science, McGill University, Montreal, QC (2021)',
   },
-  { label: 'Based in', value: 'Jos, Plateau State, Nigeria (WAT, UTC+1)' },
   {
-    label: 'Available for',
-    value: 'Remote contract and full-time full-stack roles',
+    label: 'Based in',
+    value: 'Milton-Parc, Montreal, QC H2X, Canada (EST, UTC-5)',
   },
-  { label: 'Focus areas', value: 'Logistics, mobility, fintech, e-commerce' },
-]
+  {
+    label: 'Languages',
+    value: 'English',
+  },
+  {
+    label: 'Work preferences',
+    value: 'Remote, freelance, contract, and full-time opportunities',
+  },
+  {
+    label: 'Focus areas',
+    value: 'Full-stack web, LLM evaluation, AI training & RAG systems, technology research',
+  },
+  {
+    label: 'Portfolio',
+    value: 'https://makuportfolio.vercel.app',
+  },
+];
 
 export const elsewhere = [
   { label: 'GitHub', href: 'https://github.com/Makuakpavan' },
