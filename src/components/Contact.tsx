@@ -49,7 +49,9 @@ export function Colophon() {
     <footer>
       <Shell className="flex flex-wrap justify-between gap-[18px] border-t border-edge pt-[26px] pb-9 font-mono text-xs text-dim">
         <span>{profile.fullName}, Milton-Parc, Montreal, QC H2X, Canada.</span>
-        <span>React, TypeScript and Tailwind</span>
+        <span>
+          React, Next.js, TypeScript, Tailwind CSS, Node.js, Express, Django, MongoDB.
+        </span>
       </Shell>
     </footer>
   )

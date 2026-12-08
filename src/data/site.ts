@@ -188,50 +188,7 @@ export const projects: Project[] = [
     ],
     status: { label: "Live", live: true },
   },
-  {
-    id: "soundpro",
-    kind: "Audio gear & electronics storefront",
-    title: "SoundPro",
-    href: "https://soundpro-virid.vercel.app/",
-    body: "A modern audio equipment storefront built for browsing headphones, studio monitors, and acoustic gear with clear specification comparisons and instant cart updates. Designed around fast product discovery, clean visual hierarchy, and a friction-free checkout flow.",
-    build:
-      "Next.js, TypeScript, and Tailwind CSS with responsive product filtering, persistent cart state management, and dynamic product detail views.",
-    links: [{ label: "Live site", href: "https://soundpro-virid.vercel.app/" }],
-    status: { label: "Live", live: true },
-  },
-  {
-    id: "velourthreads",
-    kind: "Luxury fashion & apparel e-commerce",
-    title: "Velour Threads",
-    href: "https://velourthreads.vercel.app/",
-    body: "An editorial fashion storefront showcasing curated collections, seasonal lookbooks, and size-aware inventory browsing. Built to balance high-contrast visual storytelling with fast page transitions and an intuitive shopping bag experience.",
-    build:
-      "Next.js, React, and Tailwind CSS with collection filtering, variant and size selection, and optimized image delivery.",
-    links: [{ label: "Live site", href: "https://velourthreads.vercel.app/" }],
-    status: { label: "Live", live: true },
-  },
-  {
-    id: "carapp",
-    kind: "Automotive marketplace & vehicle booking",
-    title: "CarApp",
-    href: "https://carapp-phi.vercel.app/",
-    body: "A vehicle discovery and booking platform enabling users to compare models, filter by specs and pricing, and reserve rentals or test drives seamlessly. Focused on structured search filters and clear availability states across desktop and mobile.",
-    build:
-      "React, TypeScript, and Tailwind CSS with multi-criteria vehicle filtering, interactive booking flows, and responsive fleet cards.",
-    links: [{ label: "Live site", href: "https://carapp-phi.vercel.app/" }],
-    status: { label: "Live", live: true },
-  },
-  {
-    id: "personal-ledger",
-    kind: "Personal finance & expense tracker",
-    title: "Personal Ledger",
-    href: "https://personal-ledger-sigma.vercel.app/",
-    body: "A personal finance dashboard for logging income, categorizing expenses, and monitoring cash flow trends at a glance. Built to keep daily transaction entry fast while surfacing clear monthly breakdowns and budget balances.",
-    build:
-      "Next.js, TypeScript, and Tailwind CSS with real-time balance calculations, category analytics, and structured transaction history.",
-    links: [{ label: "Live site", href: "https://personal-ledger-sigma.vercel.app/" }],
-    status: { label: "Live", live: true },
-  },
+  
 ];
 
 export const alsoBuilt = [
@@ -265,7 +222,6 @@ export const stackGroups = [
     items: [
       'Node.js and Express',
       'Django REST Framework',
-      'Spring Boot, Java 17',
       'MongoDB and PostgreSQL',
       'JWT and role-based access',
       'Socket.IO and Redis',
